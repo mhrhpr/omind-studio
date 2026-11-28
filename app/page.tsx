@@ -103,7 +103,10 @@ export default function HomePage() {
       if (!response.ok) { setToast(result.error || "ثبت سفارش انجام نشد"); return; }
       setCart([]);
       setCheckoutOpen(false);
-      setToast("سفارش " + result.orderNumber + " ثبت شد؛ برای پرداخت با فروشگاه هماهنگ کنید.");
+      const payment = await fetch("/api/payments/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderNumber: result.orderNumber }) });
+      const paymentResult = await payment.json();
+      if (payment.ok && paymentResult.redirectUrl) { window.location.assign(paymentResult.redirectUrl); return; }
+      setToast("سفارش " + result.orderNumber + " ثبت شد. " + (paymentResult.error || "پرداخت آنلاین هنوز فعال نیست."));
     } catch {
       setToast("ارتباط با سرور برقرار نشد. دوباره تلاش کنید.");
     }
