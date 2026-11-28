@@ -114,7 +114,7 @@ export default function HomePage() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <img className="hero-image" src="/hero.webp" alt="بانوی ترکمن در حال بافت فرش روی دار چوبی" />
+        <img className="hero-image" src="https://www.turkmenistan.gov.tm/storage/app/media/Images/2023/05-2023/28052023/KOWER/28052023-007.jpg" alt="یک بانوی ترکمن در کنار دخترش هنگام بافت فرش روی دار" />
         <div className="hero-vignette" />
         <div className="hero-threads" aria-hidden="true"><i /><i /><i /><i /><i /></div>
         <div className="hero-content">
@@ -124,7 +124,7 @@ export default function HomePage() {
           <div className="hero-actions"><a href="#collections" className="button button-gold">دیدن فرش‌ها <span>←</span></a><a href="#story" className="hero-text-link">داستان هر نقش <span>↗</span></a></div>
           <div className="hero-caption"><span className="caption-line" /> گره به گره، با عشق و اصالت</div>
         </div>
-        <div className="hero-seal" aria-hidden="true"><span>✳</span><small>HAND<br />WOVEN</small></div>
+        <div className="hero-seal" aria-hidden="true"><span>✳</span><small>HAND<br />WOVEN</small></div><a className="hero-credit" href="https://www.turkmenistan.gov.tm/en/post/72632/turkmen-carpet-man-made-miracle" target="_blank" rel="noreferrer">تصویر مرجع: وب‌سایت دولت ترکمنستان</a>
       </section>
 
       <section className="heritage-strip" id="patterns">
