@@ -21,6 +21,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "اقلام سفارش معتبر نیستند" }, { status: 400 });
     }
     quantities.set(sku, (quantities.get(sku) ?? 0) + quantity);
+    if (quantities.get(sku)! > 5) return NextResponse.json({ error: "تعداد هر کالا نمی‌تواند بیشتر از ۵ باشد" }, { status: 400 });
   }
   const client = await db.connect();
   try {
