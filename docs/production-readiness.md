@@ -3,7 +3,7 @@
 This repository currently contains a storefront prototype, not a live commerce backend.
 
 ## Included now
-- Persian RTL storefront, responsive layouts and an original hero image.
+- Persian RTL storefront, responsive layouts, and a hero photo credited to the Government of Turkmenistan; the thread overlay is animated with CSS.
 - Search, filters, product details, cart and favourites.
 - Cart and favourites are stored in the current visitor's browser only.
 - Sample product names, sizes and prices are illustrative. Replace them with verified inventory and seller-approved prices.
