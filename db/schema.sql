@@ -103,3 +103,5 @@ create table if not exists admin_audit_log (
 );
 create index if not exists orders_status_created_idx on orders(status, created_at desc);
 create index if not exists products_slug_idx on products(slug);
+
+create unique index if not exists payment_one_active_attempt_per_order on payment_attempts(order_id) where status in ('created','pending');
