@@ -1,33 +1,40 @@
-# Production readiness — گل‌نقش
+# وضعیت آمادگی تولید — گل‌نقش
 
-This repository currently contains a storefront prototype, not a live commerce backend.
+## پیاده‌سازی‌شده
+- فروشگاه فارسی RTL و واکنش‌گرا.
+- تصویرسازی مستقل SVG برای دار قالی و بافنده؛ حرکت ماکو، حرکت دست‌ها، نوسان بدن و تارهای کشیده با CSS. انیمیشن به فایل ویدئویی یا سرویس خارجی وابسته نیست.
+- دسته‌بندی، جست‌وجو، مرتب‌سازی، سبد و علاقه‌مندی در مرورگر.
+- روایت اختصاصی شش نمونه نقش، خوانش هنری، نکته نگهداری و لینک به نمونه‌های موزه‌ای برای تکه/یموت/سالور.
+- API ثبت سفارش سمت سرور با بررسی قیمت و موجودی از دیتابیس، تراکنش PostgreSQL و رزرو موجودی.
+- پنل مدیریت محافظت‌شده با کوکی HttpOnly امضاشده؛ ورود مدیر، مدیریت قیمت/موجودی/انتشار و مشاهده/تغییر وضعیت سفارش.
+- پرداخت زرین‌پال v4: ایجاد درخواست، بازگشت، verify سمت سرور، ثبت شناسه مرجع، جلوگیری از callback تکراری و آزادسازی موجودی در پرداخت ناموفق.
+- Docker Compose، PostgreSQL، Caddy با TLS خودکار، health endpoint و اسکریپت پشتیبان‌گیری.
+- راهنمای کامل راه‌اندازی VPS در `docs/VPS-DEPLOY-FA.md`.
 
-## Included now
-- Persian RTL storefront, responsive layouts, and a hero photo credited to the Government of Turkmenistan; the thread overlay is animated with CSS.
-- Search, filters, product details, cart and favourites.
-- Cart and favourites are stored in the current visitor's browser only.
-- Sample product names, sizes and prices are illustrative. Replace them with verified inventory and seller-approved prices.
+## مواردی که فقط مالک فروشگاه می‌تواند فراهم کند
+1. دامنه و VPS و DNS.
+2. ایمیل مدیر و رمز عبور قوی؛ مقادیر واقعی فقط روی VPS در فایل خصوصی `.env`.
+3. شناسه پذیرنده زرین‌پال و تأیید دامنه/حساب تسویه. تا آن زمان پرداخت واقعی غیرفعال است؛ sandbox برای آزمایش است.
+4. عکس‌های واقعی و مجاز هر فرش، قیمت قطعی، موجودی، ابعاد، جنس، وضعیت و اطلاعات بافنده.
+5. تأیید نام‌های محلی «بازوبندی» و «شاه‌بازوبندی» و هر ادعای انتساب فرهنگی توسط بافنده یا کارشناس.
+6. سیاست ارسال، مرجوعی، حریم خصوصی، شرایط فروش و اطلاعات تماس واقعی.
 
-## Required before accepting real orders
-1. Provision a dedicated PostgreSQL database for this store (do not reuse an unrelated HRMS or OMIND database).
-2. Apply a reviewed schema for products, inventory, customers, addresses, orders, order lines, payment attempts and audit events.
-3. Connect server-side authentication for the admin area and role-based authorization.
-4. Connect a payment provider that legally supports the seller's country and settlement bank. Add merchant credentials only as encrypted Vercel environment variables.
-5. Implement a server-side payment initiation endpoint, signed callback verification, idempotency, order status transitions and reconciliation.
-6. Add transactional email/SMS, shipping rules, refund workflow, privacy notice, terms, and backups.
-7. Replace all sample rug artwork with actual photographs and confirm each pattern attribution with the artisan or curator.
+## نکات مهم داده
+- شش محصول اولیه فقط placeholder هستند: در دیتابیس منتشرنشده و با موجودی صفر seed می‌شوند.
+- مدیر باید پس از ورود اطلاعات واقعی، قیمت/موجودی را تنظیم و محصول را منتشر کند.
+- تصاویر کارت‌های محصول هنوز تصویر واقعی فرش نیستند و برای فروش عمومی باید با عکس هر قطعه جایگزین شوند.
+- موجودی هنگام ثبت سفارش رزرو می‌شود و در callback پرداخت ناموفق آزاد می‌شود.
+- مبالغ در کاتالوگ به تومان نگهداری می‌شوند؛ درگاه زرین‌پال v4 درخواست را به ریال دریافت می‌کند و تبدیل در سمت سرور انجام می‌شود.
 
-## Environment variables (names only)
-- DATABASE_URL
-- PAYMENT_PROVIDER
-- PAYMENT_MERCHANT_ID
-- PAYMENT_SECRET
-- AUTH_SECRET
+## متغیرهای محیطی
+`DOMAIN`, `SITE_URL`, `POSTGRES_PASSWORD`, `DATABASE_URL` (داخل کانتینر)، `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `AUTH_SECRET`, `PAYMENT_PROVIDER`, `PAYMENT_MERCHANT_ID`, `PAYMENT_SECRET` (رزرو برای توسعه بعدی)، `ZARINPAL_SANDBOX`.
 
-Never place a payment secret, database connection string or service-role key in a NEXT_PUBLIC_* variable.
+هرگز رمز دیتابیس، رمز مدیر یا شناسه/کلید پذیرنده را در GitHub یا متغیرهای `NEXT_PUBLIC_*` قرار ندهید.
 
-## Payment state
-No payment provider is configured. The checkout UI explicitly displays preview-only status and does not claim to accept money or persist orders.
-
-## Pattern attribution
-Teke, Yomut and Salor labels are grounded in museum collection records. Use these as collection filters, not as a guarantee that a particular sample carpet is historically attributable to a tribe. The labels «بازوبندی» and «شاه‌بازوبندی» are editable shop taxonomy labels and need confirmation before publication.
+## تست‌های لازم پس از استقرار
+- `/api/health` باید database=connected برگرداند.
+- ورود به `/admin` و تغییر موجودی/قیمت یک محصول.
+- سفارش با موجودی کافی، سفارش با موجودی ناکافی، و رزرو موجودی.
+- پرداخت sandbox موفق، لغو پرداخت، verify ناموفق و callback تکراری.
+- بازیابی backup در محیط آزمایشی.
+- بررسی SSL، DNS، فایروال، لاگ‌ها و ارسال ایمیل/پیامک (در صورت افزودن سرویس).
