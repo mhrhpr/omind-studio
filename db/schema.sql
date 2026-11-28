@@ -23,7 +23,7 @@ create table if not exists products (
   dimensions text,
   material text,
   price_amount bigint not null check (price_amount >= 0),
-  currency_code char(3) not null default 'IRR',
+  currency_code char(3) not null default 'IRT',
   inventory_quantity integer not null default 0 check (inventory_quantity >= 0),
   is_published boolean not null default false,
   created_at timestamptz not null default now(),
@@ -53,7 +53,7 @@ create table if not exists orders (
   customer_id uuid not null references customers(id),
   status text not null default 'pending'
     check (status in ('pending','awaiting_payment','paid','processing','shipped','completed','cancelled','refunded')),
-  currency_code char(3) not null default 'IRR',
+  currency_code char(3) not null default 'IRT',
   subtotal_amount bigint not null check (subtotal_amount >= 0),
   shipping_amount bigint not null default 0 check (shipping_amount >= 0),
   total_amount bigint not null check (total_amount >= 0),
@@ -81,7 +81,7 @@ create table if not exists payment_attempts (
   provider_reference text,
   idempotency_key text not null unique,
   amount bigint not null check (amount > 0),
-  currency_code char(3) not null default 'IRR',
+  currency_code char(3) not null default 'IRT',
   status text not null default 'created'
     check (status in ('created','pending','succeeded','failed','refunded')),
   verified_at timestamptz,
@@ -92,3 +92,14 @@ create table if not exists payment_attempts (
 create index if not exists products_published_category_idx on products(is_published, category_id);
 create index if not exists orders_customer_created_idx on orders(customer_id, created_at desc);
 create index if not exists payment_attempts_order_idx on payment_attempts(order_id, created_at desc);
+create table if not exists admin_audit_log (
+  id uuid primary key default gen_random_uuid(),
+  action text not null,
+  entity_type text not null,
+  entity_id text,
+  actor text not null,
+  details jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists orders_status_created_idx on orders(status, created_at desc);
+create index if not exists products_slug_idx on products(slug);
