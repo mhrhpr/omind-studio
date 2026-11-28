@@ -20,8 +20,17 @@ export async function GET(request: NextRequest) {
   const payment = found.rows[0];
   if (payment.payment_status === "succeeded" || payment.order_status === "paid") return resultRedirect(request,"success",payment.order_number);
   if (status !== "OK") {
-    await db.query("update payment_attempts set status='failed' where id=$1 and status<>'succeeded'",[payment.id]);
-    await db.query("update orders set status='pending',updated_at=now() where id=$1 and status='awaiting_payment'",[payment.order_id]);
+    const client = await db.connect();
+    try {
+      await client.query("begin");
+      const changed = await client.query("update payment_attempts set status='failed' where id=$1 and status in ('created','pending') returning id",[payment.id]);
+      if (changed.rowCount) {
+        await client.query("update products p set inventory_quantity=p.inventory_quantity+oi.quantity,updated_at=now() from order_items oi where oi.order_id=$1 and oi.product_id=p.id",[payment.order_id]);
+        await client.query("update orders set status='cancelled',updated_at=now() where id=$1 and status='awaiting_payment'",[payment.order_id]);
+      }
+      await client.query("commit");
+    } catch (error) { await client.query("rollback").catch(() => undefined); throw error; }
+    finally { client.release(); }
     return resultRedirect(request,"cancelled",payment.order_number);
   }
   const merchant = process.env.PAYMENT_MERCHANT_ID;
@@ -37,7 +46,17 @@ export async function GET(request: NextRequest) {
     const data = await response.json();
     const code = Number(data?.data?.code);
     if (!response.ok || ![100,101].includes(code)) {
-      await db.query("update payment_attempts set status='failed',provider_payload=$1::jsonb where id=$2",[JSON.stringify({code,message:data?.data?.message}),payment.id]);
+      const client = await db.connect();
+      try {
+        await client.query("begin");
+        const changed = await client.query("update payment_attempts set status='failed',provider_payload=$1::jsonb where id=$2 and status in ('created','pending') returning id",[JSON.stringify({code,message:data?.data?.message}),payment.id]);
+        if (changed.rowCount) {
+          await client.query("update products p set inventory_quantity=p.inventory_quantity+oi.quantity,updated_at=now() from order_items oi where oi.order_id=$1 and oi.product_id=p.id",[payment.order_id]);
+          await client.query("update orders set status='cancelled',updated_at=now() where id=$1",[payment.order_id]);
+        }
+        await client.query("commit");
+      } catch (error) { await client.query("rollback").catch(() => undefined); throw error; }
+      finally { client.release(); }
       return resultRedirect(request,"failed",payment.order_number);
     }
     const refId = String(data?.data?.ref_id ?? "");
