@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "گل‌نقش | فرش دستباف ترکمن",
   description: "روایت نقش‌های اصیل ترکمن؛ فرش‌های دستباف بافته‌شده با صبر، رنگ و هویت.",
-  metadataBase: new URL("https://omind-studio.vercel.app"),
+  metadataBase: new URL("https://omind-studio-omidhosseinpour1376-4552.vercel.app"),
   openGraph: {
     title: "گل‌نقش | فرش دستباف ترکمن",
     description: "هر گره، روایتی از یک سرزمین.",
