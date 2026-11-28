@@ -16,7 +16,6 @@ services:
       timeout: 5s
       retries: 10
     networks: [internal]
-
   web:
     build: .
     restart: unless-stopped
@@ -37,7 +36,6 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     networks: [internal]
-
 volumes:
   postgres_data:
 networks:
