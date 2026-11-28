@@ -134,10 +134,9 @@ export default function HomePage() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <img className="hero-image" src="https://www.turkmenistan.gov.tm/storage/app/media/Images/2023/05-2023/28052023/KOWER/28052023-007.jpg" alt="یک بانوی ترکمن در کنار دخترش هنگام بافت فرش روی دار" />
+        <img className="hero-image" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pictures_taken_while_women_are_weaving_carpets.jpg?width=1600" alt="زنان ترکمن هنگام بافت فرش با دار سنتی" loading="eager" fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.style.display = "none"; }} />
         <div className="hero-vignette" />
         <div className="hero-threads" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-        <div className="loom-animation" role="img" aria-label="تصویرسازی متحرک بانوی ترکمن در حال بافت فرش روی دار قالی"><svg viewBox="0 0 440 520" aria-hidden="true"><g className="loom-frame" fill="none" stroke="#9b6840" strokeWidth="13" strokeLinecap="round"><path d="M62 48V463M378 48V463M45 58H395M45 454H395"/></g><g className="loom-warp" stroke="#e7d6ae" strokeWidth="1.5" opacity=".8"><path d="M110 100V415M125 100V415M140 100V415M155 100V415M170 100V415M185 100V415M200 100V415M215 100V415M230 100V415M245 100V415M260 100V415M275 100V415M290 100V415M305 100V415M320 100V415M335 100V415"/></g><g className="loom-carpet"><path d="M112 270H328V416H112Z" fill="#7c2830" stroke="#e4bd72" strokeWidth="5"/><path d="M125 283H315V403H125Z" fill="none" stroke="#e4bd72" strokeWidth="2" strokeDasharray="5 5"/><path d="M220 295l23 25-23 25-23-25Z M220 353l23 18-23 18-23-18Z" fill="#e8c77f"/><circle cx="220" cy="330" r="7" fill="#e8c77f"/></g><g className="weaver"><path d="M180 250Q160 185 187 132Q220 96 253 132Q277 174 260 250L286 420H144Z" fill="#9b3039" stroke="#e7c17b" strokeWidth="3"/><path d="M185 129Q185 80 222 75Q260 80 260 129Q243 148 220 147Q197 148 185 129" fill="#292522"/><path d="M183 112Q220 45 263 111L255 128Q220 108 188 132Z" fill="#a83235" stroke="#e5bd70" strokeWidth="3"/><circle cx="220" cy="129" r="29" fill="#c88b62"/><path d="M199 134Q220 146 241 134" stroke="#5c3328" strokeWidth="2" fill="none"/><g className="weaver-arms" fill="none" stroke="#c88b62" strokeWidth="17" strokeLinecap="round"><path d="M179 177Q137 203 124 270"/><path d="M260 177Q302 204 319 270"/></g></g><g className="loom-shuttle"><path d="M140 265Q220 245 300 265Q220 285 140 265Z" fill="#d9ad64" stroke="#5e3825" strokeWidth="3"/><path d="M157 265H283" stroke="#fff0c6" strokeWidth="2"/></g></svg></div>
         <div className="hero-content">
           <span className="eyebrow light-eyebrow"><span /> هنرِ زندهٔ ترکمن</span>
           <h1 id="hero-title">هر گره،<br /><em>روایتی از یک سرزمین</em></h1>
@@ -145,7 +144,7 @@ export default function HomePage() {
           <div className="hero-actions"><a href="#collections" className="button button-gold">دیدن فرش‌ها <span>←</span></a><a href="#story" className="hero-text-link">داستان هر نقش <span>↗</span></a></div>
           <div className="hero-caption"><span className="caption-line" /> گره به گره، با عشق و اصالت</div>
         </div>
-        <div className="hero-seal" aria-hidden="true"><span>✳</span><small>HAND<br />WOVEN</small></div><a className="hero-credit" href="https://www.turkmenistan.gov.tm/en/post/72632/turkmen-carpet-man-made-miracle" target="_blank" rel="noreferrer">تصویر مرجع: وب‌سایت دولت ترکمنستان</a>
+        <div className="hero-seal" aria-hidden="true"><span>✳</span><small>HAND<br />WOVEN</small></div><a className="hero-credit" href="https://commons.wikimedia.org/wiki/File:Pictures_taken_while_women_are_weaving_carpets.jpg" target="_blank" rel="noreferrer">عکس: Gulzar Nurlyyeva · Wikimedia Commons</a>
       </section>
 
       <section className="heritage-strip" id="patterns">
