@@ -64,3 +64,8 @@
 .admin-save:disabled{opacity:.5}
 .admin-error{color:#a52e2e;background:#f9e9e5;padding:11px;font-size:11px}
 .admin-note{padding:12px 16px;background:#f0e8da}
+
+.admin-table select{max-width:150px;padding:7px;border:1px solid #d9cbb6;background:#fffdf8;color:var(--wine);font-size:10px}
+.payment-result{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;background:var(--paper)}
+.payment-result h1{color:var(--wine);font-size:clamp(25px,5vw,40px);margin:0}
+.payment-result p{color:#786954;font-size:13px;line-height:2;max-width:540px}
