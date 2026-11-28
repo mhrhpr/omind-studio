@@ -41,10 +41,16 @@ export async function GET(request: NextRequest) {
       return resultRedirect(request,"failed",payment.order_number);
     }
     const refId = String(data?.data?.ref_id ?? "");
-    await db.query("begin");
-    await db.query("update payment_attempts set status='succeeded',verified_at=now(),provider_payload=$1::jsonb where id=$2",[JSON.stringify({code,ref_id:refId}),payment.id]);
-    await db.query("update orders set status='paid',updated_at=now() where id=$1",[payment.order_id]);
-    await db.query("commit");
+    const client = await db.connect();
+    try {
+      await client.query("begin");
+      await client.query("update payment_attempts set status='succeeded',verified_at=now(),provider_payload=$1::jsonb where id=$2",[JSON.stringify({code,ref_id:refId}),payment.id]);
+      await client.query("update orders set status='paid',updated_at=now() where id=$1",[payment.order_id]);
+      await client.query("commit");
+    } catch (error) {
+      await client.query("rollback").catch(() => undefined);
+      throw error;
+    } finally { client.release(); }
     return resultRedirect(request,"success",payment.order_number);
   } catch (error) {
     console.error("zarinpal_verify_failed",error);
