@@ -19,6 +19,7 @@ export async function GET(request: NextRequest) {
   if (!found.rowCount) return resultRedirect(request,"not-found","");
   const payment = found.rows[0];
   if (payment.payment_status === "succeeded" || payment.order_status === "paid") return resultRedirect(request,"success",payment.order_number);
+  if (payment.payment_status === "failed") return resultRedirect(request,"verification-error",payment.order_number);
   if (status !== "OK") {
     const client = await db.connect();
     try {
