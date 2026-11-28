@@ -87,10 +87,26 @@ export default function HomePage() {
     setCart((current) => current.map((line) => line.product.id === id ? { ...line, quantity: Math.max(1, line.quantity + amount) } : line));
   };
   const removeFromCart = (id: string) => setCart((current) => current.filter((line) => line.product.id !== id));
-  const submitCheckout = (event: FormEvent<HTMLFormElement>) => {
+  const submitCheckout = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setCheckoutOpen(false);
-    setToast("این نسخه پیش‌نمایش است؛ سفارش در سرور ذخیره یا پرداختی انجام نشد.");
+    const form = new FormData(event.currentTarget);
+    const payload = {
+      fullName: String(form.get("fullName") ?? ""),
+      phone: String(form.get("phone") ?? ""),
+      city: String(form.get("city") ?? ""),
+      address: String(form.get("address") ?? ""),
+      items: cart.map((line) => ({ sku: line.product.id, quantity: line.quantity }))
+    };
+    try {
+      const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const result = await response.json();
+      if (!response.ok) { setToast(result.error || "ثبت سفارش انجام نشد"); return; }
+      setCart([]);
+      setCheckoutOpen(false);
+      setToast("سفارش " + result.orderNumber + " ثبت شد؛ برای پرداخت با فروشگاه هماهنگ کنید.");
+    } catch {
+      setToast("ارتباط با سرور برقرار نشد. دوباره تلاش کنید.");
+    }
   };
 
   return (
@@ -205,15 +221,15 @@ export default function HomePage() {
 
       {checkoutOpen && <div className="overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setCheckoutOpen(false); }}>
         <section className="checkout-modal" aria-label="اطلاعات سفارش"><div className="drawer-head"><div><span className="mini-kicker">گام پایانی</span><h2>اطلاعات تماس و ارسال</h2></div><button className="close-button" onClick={() => setCheckoutOpen(false)} aria-label="بستن">×</button></div>
-          <div className="demo-notice">حالت پیش‌نمایش: درگاه پرداخت و ذخیرهٔ سفارش هنوز به سرویس واقعی متصل نشده‌اند.</div>
+          <div className="demo-notice">سفارش پس از بررسی موجودی ثبت می‌شود. پرداخت آنلاین هنوز فعال نشده و پس از ثبت سفارش، هماهنگی پرداخت انجام خواهد شد.</div>
           <form onSubmit={submitCheckout} className="checkout-form">
-            <label>نام و نام خانوادگی<input required minLength={3} placeholder="نام گیرنده" /></label>
-            <label>شماره تماس<input required inputMode="tel" pattern="[0-9۰-۹+\\- ]{8,16}" placeholder="۰۹۱۲..." /></label>
-            <label>شهر<input required placeholder="شهر محل تحویل" /></label>
-            <label>نشانی کامل<textarea required rows={3} placeholder="نشانی و کد پستی" /></label>
+            <label>نام و نام خانوادگی<input name="fullName" required minLength={3} placeholder="نام گیرنده" /></label>
+            <label>شماره تماس<input name="phone" required inputMode="tel" pattern="[0-9۰-۹+\\- ]{8,16}" placeholder="۰۹۱۲..." /></label>
+            <label>شهر<input name="city" required placeholder="شهر محل تحویل" /></label>
+            <label>نشانی کامل<textarea name="address" required minLength={10} rows={3} placeholder="نشانی و کد پستی" /></label>
             <div className="checkout-total"><span>جمع سبد نمونه</span><strong>{formatPrice(cartTotal)} تومان</strong></div>
-            <button className="button button-dark full-button" type="submit">بررسی اطلاعات (بدون پرداخت)</button>
-            <p className="form-footnote">با ثبت این فرم هیچ پرداختی انجام نمی‌شود و اطلاعات شما در سرور ذخیره نخواهد شد.</p>
+            <button className="button button-dark full-button" type="submit">ثبت سفارش</button>
+            <p className="form-footnote">پس از ثبت، سفارش در پایگاه داده فروشگاه ذخیره می‌شود. پرداخت آنلاین تا زمان اتصال پذیرنده فعال نیست.</p>
           </form>
         </section>
       </div>}
